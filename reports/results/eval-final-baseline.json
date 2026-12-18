@@ -1,0 +1,40 @@
+{
+  "created": "2026-12-18T18:18:50+00:00",
+  "config": "baseline",
+  "transport": "ASGI",
+  "storage": "PGlite/pgvector",
+  "machine": "macOS-15.7-arm64-arm-64bit-Mach-O",
+  "health": {
+    "ready": true,
+    "db": true,
+    "vector": true,
+    "domain": true,
+    "llm": {
+      "reachable": true,
+      "listed": true,
+      "sha256": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94",
+      "slots": 1,
+      "threads": 6,
+      "gpu_layers": 0,
+      "prefix_warmup_ms": 1.895
+    },
+    "version": {
+      "config": "baseline",
+      "config_sha": "763c94dd9f02528a2ee1e2a80a1dc7f706db7951428dcd99cb2674fded960eaa",
+      "shared_config_sha": "203665a2e284657360ccd74a5e76e021e08d551abdde2a7c57df9aea4f6e4d78",
+      "prompt_sha": "b4483effab2734337a414109a2402e8a5ecb479b44d826a72ba623aea95a70b7",
+      "code_sha": "a7a249b8bf0b36d3691ee615bdc58c7a036ea9aaee02a670cbae6ef7f0de37f7",
+      "index": "hashed-concepts-384-v1",
+      "model": "qwen2.5-3b-instruct",
+      "tool_schema_sha": "d7a8f7d87ad98dad588146e6da65285c89e3b836f3190d018b7f46f2950e89ed",
+      "provider": "llama.cpp-b8648-completion",
+      "weights_sha": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94",
+      "storage": "pgvector"
+    }
+  },
+  "repeats": 2,
+  "rows": 72,
+  "wall_s": 1785.4632678329945,
+  "startup_ms": 551.102,
+  "protocol_sha": "5b05aa324f2bf3c1cfe3a247e7a75abea4e3b362c9e8f461212ae7557ceabf7d"
+}

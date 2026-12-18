@@ -1,0 +1,128 @@
+{
+  "cost_usd": null,
+  "error": "cancelled",
+  "events": [
+    {
+      "at_ms": 15.497,
+      "duration_ms": 4.577,
+      "request_ids": [],
+      "stage": "history"
+    },
+    {
+      "at_ms": 18.331,
+      "candidates": [],
+      "duration_ms": 2.781,
+      "rejected_stale": [],
+      "stage": "memory"
+    },
+    {
+      "at_ms": 21.687,
+      "phase": "plan",
+      "snapshot": {
+        "documents": [],
+        "history": [],
+        "memory": [],
+        "question": "длинный",
+        "tool_results": []
+      },
+      "stage": "context"
+    },
+    {
+      "at_ms": 21.853,
+      "attempt": 0,
+      "cost_reason": "missing_usage_or_tariff",
+      "cost_usd": null,
+      "duration_ms": 0.083,
+      "first_text_ms": 0.064,
+      "model": "qwen2.5-3b-instruct",
+      "params": {
+        "max_tokens": 320,
+        "seed": 42,
+        "temperature": 0.0
+      },
+      "phase": "plan",
+      "prompt_bound": 2656,
+      "prompt_sha": "b4483effab2734337a414109a2402e8a5ecb479b44d826a72ba623aea95a70b7",
+      "retry_after_s": null,
+      "stage": "llm",
+      "state": "completed",
+      "usage": null
+    },
+    {
+      "at_ms": 21.98,
+      "intent": null,
+      "proposed": [],
+      "selected": [],
+      "stage": "routing"
+    },
+    {
+      "at_ms": 22.044,
+      "phase": "answer",
+      "snapshot": {
+        "documents": [],
+        "history": [],
+        "memory": [],
+        "question": "длинный",
+        "tool_results": []
+      },
+      "stage": "context"
+    },
+    {
+      "at_ms": 22.131,
+      "stage": "first_text"
+    },
+    {
+      "at_ms": 56.86,
+      "attempt": 0,
+      "cost_reason": "missing_usage_or_tariff",
+      "cost_usd": null,
+      "duration_ms": 34.758,
+      "first_text_ms": 0.031,
+      "model": "qwen2.5-3b-instruct",
+      "params": {
+        "max_tokens": 192,
+        "seed": 42,
+        "temperature": 0.0
+      },
+      "phase": "answer",
+      "prompt_bound": 1764,
+      "prompt_sha": "b4483effab2734337a414109a2402e8a5ecb479b44d826a72ba623aea95a70b7",
+      "retry_after_s": null,
+      "stage": "llm",
+      "state": "cancelled",
+      "usage": null
+    },
+    {
+      "at_ms": 56.983,
+      "response_chars": 6,
+      "stage": "persistence",
+      "state": "cancelled"
+    }
+  ],
+  "id": "56dd76a7fafe479f8d42ba183fc1500e",
+  "input_tokens": null,
+  "llm_calls": 2,
+  "output_tokens": null,
+  "retries": 0,
+  "role": "user",
+  "state": "cancelled",
+  "tenant": "aurora",
+  "tool_retries": 0,
+  "total_ms": 57.004,
+  "ttft_ms": 22.13,
+  "usage_complete": false,
+  "version": {
+    "code_sha": "a7a249b8bf0b36d3691ee615bdc58c7a036ea9aaee02a670cbae6ef7f0de37f7",
+    "config": "baseline",
+    "config_sha": "763c94dd9f02528a2ee1e2a80a1dc7f706db7951428dcd99cb2674fded960eaa",
+    "corpus": "9a46c97962494df4692972eded272e70cd0e2ca13da96e3ddbd2cf5f2a077f10",
+    "index": "hashed-concepts-384-v1",
+    "model": "qwen2.5-3b-instruct",
+    "prompt_sha": "b4483effab2734337a414109a2402e8a5ecb479b44d826a72ba623aea95a70b7",
+    "provider": "test_simulator",
+    "shared_config_sha": "203665a2e284657360ccd74a5e76e021e08d551abdde2a7c57df9aea4f6e4d78",
+    "storage": "pgvector",
+    "tool_schema_sha": "d7a8f7d87ad98dad588146e6da65285c89e3b836f3190d018b7f46f2950e89ed",
+    "weights_sha": null
+  }
+}

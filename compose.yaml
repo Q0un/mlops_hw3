@@ -1,0 +1,66 @@
+name: nimbus-hw3
+x-app: &app
+  image: nimbus-hw3:1.0
+  build: .
+  env_file: .env
+  environment: &environment
+    DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD}@postgres:5432/nimbus
+    DOMAIN_URL: http://domain:8082
+    DOMAIN_DB: /state/domain.db
+    AGENT_CONFIG: ${CONFIG:-baseline}
+    LLM_URL: ${LLM_URL:-http://host.docker.internal:8081/v1}
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg16-bookworm@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_DB: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nimbus", "-d", "nimbus"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  domain:
+    <<: *app
+    command: ["uvicorn", "nimbus.domain:create_domain", "--factory", "--host", "0.0.0.0", "--port", "8082"]
+    volumes:
+      - domain-data:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/health',timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  agent:
+    <<: *app
+    command: ["uvicorn", "nimbus.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "127.0.0.1:${NIMBUS_PORT:-8080}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres: {condition: service_healthy}
+      domain: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5)"]
+      interval: 3s
+      timeout: 6s
+      retries: 20
+
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:b5197d09c3a2c93bd2b8348b4e9c1080975213ed101f3af1b96276f27ab9a30b
+    profiles: ["local-llm"]
+    command: ["-m", "/weights/qwen2.5-3b-instruct-q4_k_m.gguf", "--host", "0.0.0.0", "--port", "8081", "--alias", "qwen2.5-3b-instruct", "-c", "32768", "-np", "4"]
+    volumes:
+      - ./weights:/weights:ro
+    ports:
+      - "127.0.0.1:8081:8081"
+
+volumes:
+  postgres-data:
+  domain-data:

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "b6712e3ff8ed4c509d54d97c13f058ec",
+    "input": {
+      "text": "Привет"
+    },
+    "response": {
+      "sources": [],
+      "text": "первый"
+    },
+    "config": "baseline"
+  },
+  {
+    "id": "cf9ddd1562084d63a94ed32d58bca38a",
+    "input": {
+      "text": "Привет"
+    },
+    "response": {
+      "sources": [],
+      "text": "второй"
+    },
+    "config": "candidate"
+  },
+  {
+    "id": "fb2012b462394491ad0dc8b8bfc89ee8",
+    "input": {
+      "text": "Привет"
+    },
+    "response": {
+      "sources": [],
+      "text": "третий"
+    },
+    "config": "baseline"
+  }
+]

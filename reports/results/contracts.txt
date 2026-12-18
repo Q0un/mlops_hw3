@@ -1,0 +1,6 @@
+.venv/bin/python tools/validate_data.py
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+.venv/bin/python -m pytest -q
+.............                                                            [100%]
+13 passed in 21.10s

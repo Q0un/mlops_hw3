@@ -1,0 +1,105 @@
+{
+  "baseline": {
+    "metrics": {
+      "search": [
+        18,
+        18
+      ],
+      "tools": [
+        85,
+        86
+      ],
+      "structural": [
+        42,
+        72
+      ],
+      "memory": [
+        10,
+        12
+      ],
+      "facts": [
+        34,
+        72
+      ],
+      "grounding": [
+        40,
+        72
+      ],
+      "full": [
+        32,
+        72
+      ]
+    },
+    "violations": [],
+    "reviewed": 72,
+    "repeat_disagreements": [
+      "eval-15",
+      "eval-16",
+      "eval-17",
+      "eval-18",
+      "extra-05",
+      "extra-06",
+      "extra-10",
+      "extra-12"
+    ],
+    "requests": 93,
+    "llm_calls": 81,
+    "input_tokens": 17041,
+    "output_tokens": 748,
+    "unmetered_requests": 26,
+    "errors": 29,
+    "cancellations": 0,
+    "llm_retries": 25,
+    "http_retries": 3,
+    "cost_usd": null,
+    "cost_per_success_usd": null
+  },
+  "candidate": {
+    "metrics": {
+      "search": [
+        18,
+        18
+      ],
+      "tools": [
+        84,
+        86
+      ],
+      "structural": [
+        52,
+        72
+      ],
+      "memory": [
+        10,
+        12
+      ],
+      "facts": [
+        43,
+        72
+      ],
+      "grounding": [
+        51,
+        72
+      ],
+      "full": [
+        41,
+        72
+      ]
+    },
+    "violations": [],
+    "reviewed": 72,
+    "repeat_disagreements": [
+      "eval-18"
+    ],
+    "requests": 99,
+    "llm_calls": 62,
+    "input_tokens": 27951,
+    "output_tokens": 1238,
+    "unmetered_requests": 8,
+    "errors": 13,
+    "cancellations": 0,
+    "llm_retries": 3,
+    "http_retries": 6,
+    "cost_usd": null,
+    "cost_per_success_usd": null
+  }
+}

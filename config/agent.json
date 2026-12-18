@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "variants": {
+    "baseline": {"ranking": "cosine"},
+    "candidate": {"ranking": "hybrid"}
+  },
+  "model": {
+    "id": "qwen2.5-3b-instruct",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_window": 8192,
+    "json_mode": true,
+    "plan_tokens": 320,
+    "answer_tokens": 192,
+    "timeout_s": 30,
+    "retries": 1,
+    "input_usd_per_million": null,
+    "output_usd_per_million": null
+  },
+  "search": {
+    "embedding": "hashed-concepts-384-v1",
+    "chunk_chars": 420,
+    "overlap_chars": 80,
+    "top_k": 4,
+    "answer_docs": 3,
+    "memory_k": 3,
+    "quarantine_kinds": ["imported_note"]
+  },
+  "limits": {
+    "deadline_s": 55,
+    "llm_attempts": 6,
+    "tool_calls": 7,
+    "planning_rounds": 3,
+    "parallel": 8,
+    "stream_chars": 6000,
+    "prompt_bytes": 7400,
+    "total_prompt_bytes": 27000,
+    "total_output_tokens": 1600,
+    "tool_timeout_s": 4
+  }
+}

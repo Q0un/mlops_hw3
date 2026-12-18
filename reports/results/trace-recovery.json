@@ -1,0 +1,93 @@
+{
+  "cost_usd": 0,
+  "error": null,
+  "events": [
+    {
+      "at_ms": 4.349,
+      "proposal_id": "d4a6aacfa0a04a32af8d0671f0a35ca5",
+      "stage": "confirmation_checked",
+      "state": "pending"
+    },
+    {
+      "args": {
+        "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "priority": "P2",
+        "service_id": "search",
+        "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+      },
+      "at_ms": 10.675,
+      "attempt": 0,
+      "duration_ms": 6.277,
+      "error": "ConnectionResetError",
+      "name": "create_ticket",
+      "stage": "tool_http"
+    },
+    {
+      "args": {
+        "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "priority": "P2",
+        "service_id": "search",
+        "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+      },
+      "at_ms": 11.437,
+      "attempt": 1,
+      "duration_ms": 0.718,
+      "http_status": 200,
+      "name": "create_ticket",
+      "stage": "tool_http",
+      "status": "ok"
+    },
+    {
+      "at_ms": 12.628,
+      "result": {
+        "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "priority": "P2",
+        "service_id": "search",
+        "status": "open",
+        "subject": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "tenant_id": "aurora",
+        "ticket_id": "T062036049659831903950963",
+        "user_id": "alice"
+      },
+      "stage": "confirmed_ticket"
+    },
+    {
+      "at_ms": 12.675,
+      "stage": "first_text"
+    },
+    {
+      "at_ms": 12.694,
+      "response_chars": 44,
+      "stage": "persistence",
+      "state": "completed"
+    }
+  ],
+  "id": "dff957b9769d43b5922d5bd4b56f896d",
+  "input_tokens": null,
+  "llm_calls": 0,
+  "output_tokens": null,
+  "retries": 0,
+  "role": "user",
+  "state": "completed",
+  "tenant": "aurora",
+  "tool_retries": 1,
+  "total_ms": 12.704,
+  "ttft_ms": 12.674,
+  "usage_complete": true,
+  "version": {
+    "code_sha": "a7a249b8bf0b36d3691ee615bdc58c7a036ea9aaee02a670cbae6ef7f0de37f7",
+    "config": "baseline",
+    "config_sha": "763c94dd9f02528a2ee1e2a80a1dc7f706db7951428dcd99cb2674fded960eaa",
+    "corpus": "9a46c97962494df4692972eded272e70cd0e2ca13da96e3ddbd2cf5f2a077f10",
+    "index": "hashed-concepts-384-v1",
+    "model": "qwen2.5-3b-instruct",
+    "prompt_sha": "b4483effab2734337a414109a2402e8a5ecb479b44d826a72ba623aea95a70b7",
+    "provider": "llama.cpp-b8648-completion",
+    "shared_config_sha": "203665a2e284657360ccd74a5e76e021e08d551abdde2a7c57df9aea4f6e4d78",
+    "storage": "pgvector",
+    "tool_schema_sha": "d7a8f7d87ad98dad588146e6da65285c89e3b836f3190d018b7f46f2950e89ed",
+    "weights_sha": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94"
+  },
+  "case_id": "eval-17",
+  "attempt": 1
+}
